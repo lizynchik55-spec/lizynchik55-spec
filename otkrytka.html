@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>моей рыжуле</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family: "PT Sans", Arial, sans-serif;
+    background: linear-gradient(160deg, #ffe3ec 0%, #fff4f7 45%, #ffeaf0 100%);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; position:relative;
+  }
+  .card {
+    max-width:520px; width:92%;
+    background:#fff;
+    border-radius:28px;
+    box-shadow:0 24px 60px rgba(214,80,120,.25);
+    padding:40px 28px 36px;
+    text-align:center;
+    position:relative; z-index:2;
+  }
+  .kittens { display:flex; justify-content:center; gap:6px; }
+  .kitten { width:150px; max-width:34vw; }
+  .k1 { transform:rotate(-4deg); }
+  .k2 { transform:rotate(5deg) translateY(6px); }
+  h1 {
+    margin-top:20px;
+    font-size:clamp(30px, 7vw, 44px);
+    color:#d6336c;
+    letter-spacing:.5px;
+  }
+  p.sub {
+    margin-top:10px;
+    font-size:18px;
+    color:#9c5470;
+  }
+  .hearts { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+  .heart { position:absolute; bottom:-40px; animation:float linear forwards; opacity:.85; }
+  @keyframes float {
+    from { transform:translateY(0) rotate(-8deg) scale(1); opacity:.9; }
+    70%  { opacity:.85; }
+    to   { transform:translateY(-110vh) rotate(10deg) scale(1.25); opacity:0; }
+  }
+  .kitten { animation:sway 3.2s ease-in-out infinite alternate; transform-origin:50% 100%; }
+  .k2 { animation-delay:.6s; }
+  @keyframes sway { from { transform:rotate(-3deg); } to { transform:rotate(3deg); } }
+  .pulse {
+    animation:pulse 1.4s ease-in-out infinite; transform-origin:center;
+  }
+  @keyframes pulse {
+    0%,100% { transform:scale(1); }
+    50%     { transform:scale(1.12); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kitten, .pulse { animation:none; }
+    .heart { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<main class="card">
+  <div class="kittens">
+    <!-- котёнок рыжий -->
+    <svg class="kitten k1" viewBox="0 0 120 130" aria-hidden="true">
+      <path d="M92 92 Q118 96 112 70 Q109 58 100 60" fill="none" stroke="#e88b3a" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="60" cy="96" rx="38" ry="28" fill="#f4a15d"/>
+      <ellipse cx="42" cy="120" rx="10" ry="6" fill="#f4a15d"/>
+      <ellipse cx="78" cy="120" rx="10" ry="6" fill="#f4a15d"/>
+      <circle cx="60" cy="52" r="34" fill="#f4a15d"/>
+      <path d="M32 36 L26 8 L52 22 Z" fill="#f4a15d"/>
+      <path d="M88 36 L94 8 L68 22 Z" fill="#f4a15d"/>
+      <path d="M36 30 L33 16 L47 25 Z" fill="#ffd3e0"/>
+      <path d="M84 30 L87 16 L73 25 Z" fill="#ffd3e0"/>
+      <circle cx="48" cy="50" r="4.5" fill="#3a2b22"/>
+      <circle cx="72" cy="50" r="4.5" fill="#3a2b22"/>
+      <circle cx="49.5" cy="48.5" r="1.5" fill="#fff"/>
+      <circle cx="73.5" cy="48.5" r="1.5" fill="#fff"/>
+      <path d="M56 60 L64 60 L60 66 Z" fill="#e0647e"/>
+      <path d="M60 66 Q60 72 54 73 M60 66 Q60 72 66 73" fill="none" stroke="#7a4a35" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="40" cy="60" r="5" fill="#f78fa7" opacity=".45"/>
+      <circle cx="80" cy="60" r="5" fill="#f78fa7" opacity=".45"/>
+      <g stroke="#c98a55" stroke-width="1.6" stroke-linecap="round">
+        <line x1="14" y1="54" x2="34" y2="58"/>
+        <line x1="14" y1="62" x2="34" y2="62"/>
+        <line x1="106" y1="54" x2="86" y2="58"/>
+        <line x1="106" y1="62" x2="86" y2="62"/>
+      </g>
+    </svg>
+    <!-- котёнок серый -->
+    <svg class="kitten k2" viewBox="0 0 120 130" aria-hidden="true">
+      <path d="M28 92 Q2 96 8 70 Q11 58 20 60" fill="none" stroke="#8a97a8" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="60" cy="96" rx="38" ry="28" fill="#9aa7b8"/>
+      <ellipse cx="42" cy="120" rx="10" ry="6" fill="#9aa7b8"/>
+      <ellipse cx="78" cy="120" rx="10" ry="6" fill="#9aa7b8"/>
+      <circle cx="60" cy="52" r="34" fill="#9aa7b8"/>
+      <path d="M32 36 L26 8 L52 22 Z" fill="#9aa7b8"/>
+      <path d="M88 36 L94 8 L68 22 Z" fill="#9aa7b8"/>
+      <path d="M36 30 L33 16 L47 25 Z" fill="#ffd3e0"/>
+      <path d="M84 30 L87 16 L73 25 Z" fill="#ffd3e0"/>
+      <path d="M40 46 Q48 42 54 47 M66 47 Q72 42 80 46" fill="none" stroke="#5c6875" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="48" cy="50" r="4.5" fill="#2e3640"/>
+      <circle cx="72" cy="50" r="4.5" fill="#2e3640"/>
+      <circle cx="49.5" cy="48.5" r="1.5" fill="#fff"/>
+      <circle cx="73.5" cy="48.5" r="1.5" fill="#fff"/>
+      <path d="M56 60 L64 60 L60 66 Z" fill="#e0647e"/>
+      <path d="M60 66 Q60 72 54 73 M60 66 Q60 72 66 73" fill="none" stroke="#4d565f" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="40" cy="60" r="5" fill="#f78fa7" opacity=".45"/>
+      <circle cx="80" cy="60" r="5" fill="#f78fa7" opacity=".45"/>
+      <g stroke="#7d8896" stroke-width="1.6" stroke-linecap="round">
+        <line x1="14" y1="54" x2="34" y2="58"/>
+        <line x1="14" y1="62" x2="34" y2="62"/>
+        <line x1="106" y1="54" x2="86" y2="58"/>
+        <line x1="106" y1="62" x2="86" y2="62"/>
+      </g>
+    </svg>
+  </div>
+
+  <h1>люблю тебя, моя рыжуляяя</h1>
+  <p class="sub">самое мурчательное признание-только для тебя</p>
+
+  <svg class="pulse" width="64" height="58" viewBox="0 0 32 29" style="margin-top:18px" aria-hidden="true">
+    <path d="M23.6 0c-3 0-5.9 1.6-7.6 4.1C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.4 9.5 11.9 16 21.2 6.4-9.2 16-11.9 16-21.2C32 3.8 28.2 0 23.6 0z" fill="#e64980"/>
+  </svg>
+</main>
+
+<script>
+  const box = document.getElementById('hearts');
+  const heart = 'M23.6 0c-3 0-5.9 1.6-7.6 4.1C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.4 9.5 11.9 16 21.2 6.4-9.2 16-11.9 16-21.2C32 3.8 28.2 0 23.6 0z';
+  const colors = ['#e64980','#f06595','#fa5252','#d6336c','#ff8787'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) setInterval(() => {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    const size = 12 + Math.random() * 22;
+    h.style.left = Math.random() * 96 + '%';
+    h.style.width = size + 'px';
+    h.style.height = size * 0.9 + 'px';
+    h.style.color = colors[Math.floor(Math.random() * colors.length)];
+    h.style.animationDuration = 6 + Math.random() * 5 + 's';
+    h.innerHTML = '<svg viewBox="0 0 32 29" width="100%" height="100%"><path d="' + heart + '" fill="currentColor"/></svg>';
+    box.appendChild(h);
+    setTimeout(() => h.remove(), 12000);
+  }, 900);
+</script>
+</body>
+</html>
